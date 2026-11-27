@@ -1,0 +1,38 @@
+*{
+    box-sizing:border-box
+}
+html{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+   
+}
+
+button {
+    font-size:large;
+    color:white;
+    background:rgb(66, 62, 62); 
+    margin: 2px;
+    width:90px;
+    height: 60px;;
+    flex:2 2 1
+}
+button:hover {
+    background: rgb(212, 82, 82)
+}
+
+p {
+    font-size:large;
+    border:1px solid black;
+    margin:2px;
+    width: 286px;
+    height: 60px;
+    text-align:end;
+    padding:20px
+}
+#clear-btn {
+    margin-right:6px;
+}
+#clear-display{
+    display:flex
+}
