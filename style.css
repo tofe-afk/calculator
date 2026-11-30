@@ -5,7 +5,7 @@ html{
     display:flex;
     justify-content:center;
     align-items:center;
-   
+    background:rgba(200, 245, 179, 0.384)
 }
 
 button {
@@ -15,7 +15,9 @@ button {
     margin: 2px;
     width:90px;
     height: 60px;;
-    flex:2 2 1
+    flex:2 2 1;
+    border:none;
+    border-radius:10px;
 }
 button:hover {
     background: rgb(212, 82, 82)
@@ -28,7 +30,8 @@ p {
     width: 286px;
     height: 60px;
     text-align:end;
-    padding:20px
+    padding:20px;
+    background: rgb(248, 239, 224)
 }
 #clear-btn {
     margin-right:6px;
