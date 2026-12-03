@@ -39,6 +39,7 @@ const no0 = {
     domSelect:document.querySelector('#no0'),
     id:'0',
 }
+
 const plus = document.querySelector('#plus')
 const egal = document.querySelector('#equal')
 const minus = document.querySelector('#minus')
@@ -47,7 +48,7 @@ const steluta = document.querySelector('#steluta')
 const clearBtn = document.querySelector('#clear-btn')
 const impartire = document.querySelector('#impartire')
 const text=document.querySelector('#text-area')
-
+const bkspc=document.querySelector('#backspace')
 
 
 const calculator= {
@@ -130,7 +131,7 @@ no7.domSelect.addEventListener('click', ()=>{
         calculator.number+=no7.id
         text.textContent+=no7.id
     }else{
-        text.textContent`${calculator.number2}`
+        text.textContent=`${calculator.number2}`
         calculator.number2+=no7.id;
         text.textContent+=no7.id
     }
@@ -170,39 +171,51 @@ no0.domSelect.addEventListener('click', ()=>{
 })
 
 
+bkspc.addEventListener('click', ()=>{text.textContent=text.textContent.substring(0, text.textContent.length - 1);calculator.number=calculator.number.substring=(0, calculator.number.length - 1);calculator.number2=calculator.number2.substring=(0, calculator.number2.length - 1)})
 clearBtn.addEventListener('click', function(){text.textContent=""; calculator.number=''; calculator.number2='';calculator.unary='';calculator.memory=0})
-plus.addEventListener('click', ()=> {if(calculator.number2===''){calculator.unary='+';text.textContent='+';}
-                                        else{operator()}})
-minus.addEventListener('click', ()=> {calculator.unary='-';text.textContent='-'})
-steluta.addEventListener('click', ()=> {calculator.unary='*';text.textContent='*'})
-impartire.addEventListener('click', ()=> {calculator.unary='/';text.textContent='/'})
+plus.addEventListener('click', ()=> {if(calculator.number==='') {}
+                                     else if(calculator.number2===''){calculator.unary='+';text.textContent='+';}
+                                     else{operator();calculator.unary='+'}})
+minus.addEventListener('click', ()=> {if(calculator.number==='') {}
+                                      else if(calculator.number2===''){calculator.unary='-';text.textContent='-'}else{operator();calculator.unary='-'}})
+steluta.addEventListener('click', ()=> {if(calculator.number==='') {}
+                                        else if(calculator.number2===''){calculator.unary='*';text.textContent='*'}else{operator();calculator.unary='*'}})
+impartire.addEventListener('click', ()=> {if(calculator.number==='') {}
+                                         else if(calculator.number2===''){calculator.unary='/';text.textContent='/'}else{operator();calculator.unary='/'}})
+decimal.addEventListener('click', ()=>{
+    if(text.textContent.includes('.')) {}
+    else if(calculator.unary==='') {calculator.number+='.';text.textContent+='.'}
+    else if(text.textContent.includes('.')) {}
+    else if(calculator.memory) {calculator.memory+='.';text.textContent+='.'}
+    else {calculator.number2+='.';text.textContent+='.';}})
 egal.addEventListener('click', operator)
 
 
 
 
+
 function add() {
-    calculator.number=parseInt(calculator.number)
-    calculator.number2=parseInt(calculator.number2)
+    calculator.number=parseFloat(calculator.number)
+    calculator.number2=parseFloat(calculator.number2)
     calculator.memory= calculator.number + calculator.number2
     return text.textContent=calculator.memory
 
 }
 function subtract() {
-    calculator.number=parseInt(calculator.number)
-    calculator.number2=parseInt(calculator.number2)
+    calculator.number=parseFloat(calculator.number)
+    calculator.number2=parseFloat(calculator.number2)
     calculator.memory = calculator.number - calculator.number2
     return text.textContent = calculator.memory
 }
 function multiply() {
-    calculator.number=parseInt(calculator.number)
-    calculator.number2=parseInt(calculator.number2)
+    calculator.number=parseFloat(calculator.number)
+    calculator.number2=parseFloat(calculator.number2)
     calculator.memory= calculator.number * calculator.number2
     return text.textContent = calculator.memory
 }
 function division() {
-    calculator.number=parseInt(calculator.number)
-    calculator.number2=parseInt(calculator.number2)
+    calculator.number=parseFloat(calculator.number)
+    calculator.number2=parseFloat(calculator.number2)
     calculator.memory = calculator.number / calculator.number2
     if(calculator.number2===0) {text.textContent=`"insert snarky remark"`}
     else{ text.textContent = calculator.memory}
@@ -211,15 +224,27 @@ function division() {
 
 function operator() {
    
-    if(calculator.unary==='+') { add();calculator.unary='+';calculator.number=calculator.memory;calculator.number2=''}
-    else if(calculator.unary==='-') {subtract();calculator.unary='-';calculator.number=calculator.memory;calculator.number2=''}
-    else if(calculator.unary==='*') { multiply();calculator.unary='*';calculator.number=calculator.memory;calculator.number2=''}
-    else if(calculator.unary==='/') { division();calculator.unary='/';calculator.number=calculator.memory;calculator.number2=''}
+    if(calculator.unary==='+' && calculator.number2) { add();calculator.unary='+';calculator.number=calculator.memory;calculator.number2=''}
+    else if(calculator.unary==='-' && calculator.number2) {subtract();calculator.unary='-';calculator.number=calculator.memory;calculator.number2=''}
+    else if(calculator.unary==='*' && calculator.number2) { multiply();calculator.unary='*';calculator.number=calculator.memory;calculator.number2=''}
+    else if(calculator.unary==='/' && calculator.number2) { division();calculator.unary='/';calculator.number=calculator.memory;calculator.number2=''}
 }
 
 
+
+
 /*
+
+PROBLEMS
+
+1.doesnt work if number1 is a negative number BUT the task doesnt specify about negative numbers
+
+
+4.we can press operator without selecting the first number, causes error 
+
+==================
 where i left off
 
-1.made modifications to operator btns to operate when pressed 
+made the backspace button, need to slice end of string, but using operators breaks it 
+
 */

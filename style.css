@@ -27,11 +27,13 @@ p {
     font-size:large;
     border:1px solid black;
     margin:2px;
-    width: 286px;
+    width: 188px;
     height: 60px;
     text-align:end;
     padding:20px;
-    background: rgb(248, 239, 224)
+    background: rgb(248, 239, 224);
+    border-radius:10px;
+    margin-left:6px
 }
 #clear-btn {
     margin-right:6px;
