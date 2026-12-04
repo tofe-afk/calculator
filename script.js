@@ -171,7 +171,20 @@ no0.domSelect.addEventListener('click', ()=>{
 })
 
 
-bkspc.addEventListener('click', ()=>{text.textContent=text.textContent.substring(0, text.textContent.length - 1);calculator.number=calculator.number.substring=(0, calculator.number.length - 1);calculator.number2=calculator.number2.substring=(0, calculator.number2.length - 1)})
+bkspc.addEventListener('click', ()=>{
+    if(!calculator.unary) {
+        calculator.number=calculator.number.substring(0, calculator.number.length - 1);
+        text.textContent=text.textContent.substring(0, text.textContent.length - 1);
+    } else {
+        calculator.number2=calculator.number2.substring(0, calculator.number2.length - 1);
+        text.textContent=text.textContent.substring(0, text.textContent.length - 1);
+    } 
+                                    
+;})
+
+
+
+
 clearBtn.addEventListener('click', function(){text.textContent=""; calculator.number=''; calculator.number2='';calculator.unary='';calculator.memory=0})
 plus.addEventListener('click', ()=> {if(calculator.number==='') {}
                                      else if(calculator.number2===''){calculator.unary='+';text.textContent='+';}
@@ -197,28 +210,31 @@ egal.addEventListener('click', operator)
 function add() {
     calculator.number=parseFloat(calculator.number)
     calculator.number2=parseFloat(calculator.number2)
-    calculator.memory= calculator.number + calculator.number2
-    return text.textContent=calculator.memory
+    calculator.memory = calculator.number + calculator.number2
+    if(calculator.memory%1===0) {return text.textContent=calculator.memory}
+    else {return text.textContent=calculator.memory.toFixed(3)}
+    
 
 }
 function subtract() {
     calculator.number=parseFloat(calculator.number)
     calculator.number2=parseFloat(calculator.number2)
     calculator.memory = calculator.number - calculator.number2
-    return text.textContent = calculator.memory
-}
+    if(calculator.memory%1===0) {return text.textContent=calculator.memory}
+    else {return text.textContent=calculator.memory.toFixed(3)}}
 function multiply() {
     calculator.number=parseFloat(calculator.number)
     calculator.number2=parseFloat(calculator.number2)
     calculator.memory= calculator.number * calculator.number2
-    return text.textContent = calculator.memory
-}
+    if(calculator.memory%1===0) {return text.textContent=calculator.memory}
+    else {return text.textContent=calculator.memory.toFixed(3)}}
+
 function division() {
     calculator.number=parseFloat(calculator.number)
     calculator.number2=parseFloat(calculator.number2)
     calculator.memory = calculator.number / calculator.number2
     if(calculator.number2===0) {text.textContent=`"insert snarky remark"`}
-    else{ text.textContent = calculator.memory}
+    else {return text.textContent = calculator.memory}
 }
 
 
@@ -231,20 +247,15 @@ function operator() {
 }
 
 
-
-
 /*
-
-PROBLEMS
-
-1.doesnt work if number1 is a negative number BUT the task doesnt specify about negative numbers
-
-
-4.we can press operator without selecting the first number, causes error 
-
-==================
-where i left off
-
-made the backspace button, need to slice end of string, but using operators breaks it 
-
+Applied finishing touches to calculator project 
+there are still some bugs, but not necessary to the project specifications
+last thing to implement is keyboard support, which means i need to duplicate the 
+buttons event listeners (18 buttons in total, mind you!!!)or make a function for each button and write both event listeners 
+which i chose not to do because its time consuming.
+Last thoughts, went more smoothly than i anticipated, lots of instances to keep in mind, happy how it all 
+came out.
+For future me, has russia invaded europe ? 
+did you move town ?
+was js worth learning ?
 */
